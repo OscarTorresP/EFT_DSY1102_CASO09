@@ -1,14 +1,152 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
-
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="430.0" prefWidth="780.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.dsy1102.caso09.controller.MainController">
+    <children>
+        <SplitPane dividerPositions="0.1" orientation="VERTICAL" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <items>
+                <AnchorPane minHeight="40.0" prefHeight="44.0">
+                    <children>
+                        <GridPane alignment="CENTER" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                            <columnConstraints>
+                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="240.0" />
+                                <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="90.0" />
+                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="220.0" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
+                            </rowConstraints>
+                            <children>
+                                <Label fx:id="lblTitulo" text="Vehiculos del Estacionamiento">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                    <GridPane.margin>
+                                        <Insets left="12.0" />
+                                    </GridPane.margin>
+                                </Label>
+                                <Label alignment="CENTER" text="Buscar:" GridPane.columnIndex="1">
+                                    <GridPane.margin>
+                                        <Insets right="8.0" />
+                                    </GridPane.margin>
+                                </Label>
+                                <TextField fx:id="txtBuscar" focusTraversable="false" promptText="Ingrese Codigo o Patente" GridPane.columnIndex="2">
+                                    <GridPane.margin>
+                                        <Insets right="12.0" />
+                                    </GridPane.margin>
+                                </TextField>
+                            </children>
+                        </GridPane>
+                    </children>
+                </AnchorPane>
+                <AnchorPane minHeight="0.0" minWidth="0.0">
+                    <children>
+                        <SplitPane dividerPositions="0.58" AnchorPane.bottomAnchor="52.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                            <items>
+                                <AnchorPane minHeight="0.0" minWidth="0.0">
+                                    <children>
+                                        <TableView fx:id="tabla" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                            <columns>
+                                                <TableColumn fx:id="colCodigo" prefWidth="85.0" text="Codigo" />
+                                                <TableColumn fx:id="colPatente" prefWidth="110.0" text="Patente" />
+                                                <TableColumn fx:id="colTipo" prefWidth="95.0" text="Tipo" />
+                                                <TableColumn fx:id="colResultado" prefWidth="110.0" text="Resultado" />
+                                            </columns>
+                                            <columnResizePolicy>
+                                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                            </columnResizePolicy>
+                                        </TableView>
+                                    </children>
+                                </AnchorPane>
+                                <AnchorPane minHeight="0.0" minWidth="0.0">
+                                    <children>
+                                        <VBox spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                            <children>
+                                                <Label text="Tipo" />
+                                                <ComboBox fx:id="cbTipo" accessibleText="Seleccione..." cacheShape="false" focusTraversable="false" maxWidth="1.7976931348623157E308" pickOnBounds="false" promptText="Seleccione..." visibleRowCount="2" />
+                                                <Label contentDisplay="CENTER" text="Patente" />
+                                                <TextField fx:id="txtPatente" promptText="Patente" />
+                                                <TitledPane fx:id="tpAuto" animated="false" collapsible="false" text="Automovil">
+                                                    <content>
+                                                        <GridPane alignment="CENTER" hgap="10.0">
+                                                            <columnConstraints>
+                                                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                            </columnConstraints>
+                                                            <rowConstraints>
+                                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                            </rowConstraints>
+                                                            <children>
+                                                                <Label text="Nro. Puertas" />
+                                                                <TextField fx:id="txtPuertas" alignment="CENTER" GridPane.columnIndex="1" />
+                                                            </children>
+                                                        </GridPane>
+                                                    </content>
+                                                    <font>
+                                                        <Font name="System Bold" size="12.0" />
+                                                    </font>
+                                                </TitledPane>
+                                                <TitledPane fx:id="tpMoto" animated="false" collapsible="false" text="Motocicleta">
+                                                    <content>
+                                                        <GridPane alignment="CENTER" hgap="10.0">
+                                                            <columnConstraints>
+                                                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                            </columnConstraints>
+                                                            <rowConstraints>
+                                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                            </rowConstraints>
+                                                            <children>
+                                                                <Label text="Cilindrada" />
+                                                                <TextField fx:id="txtCilindrada" alignment="CENTER" GridPane.columnIndex="1" />
+                                                            </children>
+                                                        </GridPane>
+                                                    </content>
+                                                    <font>
+                                                        <Font name="System Bold" size="12.0" />
+                                                    </font>
+                                                </TitledPane>
+                                            </children>
+                                            <padding>
+                                                <Insets bottom="6.0" left="8.0" right="10.0" top="5.0" />
+                                            </padding>
+                                        </VBox>
+                                    </children>
+                                </AnchorPane>
+                            </items>
+                        </SplitPane>
+                        <Label fx:id="lblNotificaciones" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="360.0" />
+                        <ButtonBar AnchorPane.bottomAnchor="6.0" AnchorPane.rightAnchor="10.0">
+                            <buttons>
+                                <Button fx:id="btnNuevo" mnemonicParsing="false" onAction="#onNuevo" style="-fx-background-color: #2563EB; -fx-background-radius: 15; -fx-border-color: #0b3fb3; -fx-border-radius: 15;" text="Nuevo" textFill="WHITE">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Button>
+                                <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#onGuardar" style="-fx-background-color: #16A34A; -fx-background-radius: 15; -fx-border-color: #047d30; -fx-border-radius: 15;" text="Guardar" textFill="WHITE">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Button>
+                                <Button fx:id="btnCancelar" cancelButton="true" mnemonicParsing="false" onAction="#onCancelar" style="-fx-background-color: #D1D5DB; -fx-background-radius: 15; -fx-border-color: #9CA3AF; -fx-border-radius: 15;" text="Cancelar" textFill="#374151">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Button>
+                                <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onEliminar" style="-fx-background-color: #DC2626; -fx-background-radius: 15; -fx-border-color: #b00b0b; -fx-border-radius: 15;" text="Eliminar" textFill="WHITE">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Button>
+                            </buttons>
+                        </ButtonBar>
+                    </children>
+                </AnchorPane>
+            </items>
+        </SplitPane>
+    </children>
 </AnchorPane>
