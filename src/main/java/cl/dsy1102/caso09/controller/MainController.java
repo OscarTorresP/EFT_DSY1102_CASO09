@@ -5,27 +5,23 @@ import cl.dsy1102.caso09.dao.VehiculoDAO;
 import cl.dsy1102.caso09.model.Auto;
 import cl.dsy1102.caso09.model.Moto;
 import cl.dsy1102.caso09.model.Vehiculo;
+import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TitledPane;
-import javafx.scene.control.ListCell;
 
-import java.util.List;
-import java.util.Locale;
-import java.util.Optional;
+import java.time.LocalDateTime;
 
 public class MainController {
 
-    private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
     private final IntVehiculosDAO dao = new VehiculoDAO();
 
     @FXML private ComboBox<String> cbTipo;
@@ -35,52 +31,75 @@ public class MainController {
     @FXML private TextField txtCilindrada;
     @FXML private TitledPane tpAuto;
     @FXML private TitledPane tpMoto;
+    @FXML private TitledPane tpRegistrar;
+    @FXML private Label lblTitulo;
     @FXML private Label lblNotificaciones;
-    @FXML private Button btnNuevo;
-    @FXML private Button btnGuardar;
-    @FXML private Button btnCancelar;
+
+    @FXML private Button btnEntrada;
+    @FXML private Button btnSalida;
+    @FXML private Button btnRestablecer;
     @FXML private Button btnEliminar;
+
     @FXML private TableView<Vehiculo> tabla;
     @FXML private TableColumn<Vehiculo, String> colCodigo;
     @FXML private TableColumn<Vehiculo, String> colPatente;
     @FXML private TableColumn<Vehiculo, String> colTipo;
+    @FXML private TableColumn<Vehiculo, String> colFecha;
+    @FXML private TableColumn<Vehiculo, String> colHraIngreso;
+    @FXML private TableColumn<Vehiculo, String> colHraSalida;
     @FXML private TableColumn<Vehiculo, String> colResultado;
 
-    private Vehiculo vehiculoEnEdicion;
+    private Vehiculo vehiculoSeleccionado;
 
     @FXML
     private void initialize() {
         cbTipo.setItems(FXCollections.observableArrayList(Auto.TIPO, Moto.TIPO));
+        cbTipo.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                setText((empty || item == null) ? "Seleccione..." : item);
+            }
+        });
         cbTipo.valueProperty().addListener((obs, anterior, actual) -> actualizarCamposPorTipo());
 
         colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
         colPatente.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getPatente()));
         colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
-        colResultado.setCellValueFactory(c -> new SimpleStringProperty(formatearResultado(c.getValue().calcularResultado())));
+        colFecha.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getFechaFormateada()));
+        colHraIngreso.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getHoraIngresoFormateada()));
+        colHraSalida.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getHoraSalidaFormateada()));
+        colResultado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getValorEstadiaFormateado()));
 
-        tabla.setPlaceholder(new Label("No hay vehículos para mostrar."));
+        tabla.getSelectionModel().selectedItemProperty().addListener((obs, anterior, actual) -> {
+            vehiculoSeleccionado = actual;
+            if (actual != null) {
+                cbTipo.setValue(actual.getTipo());
+                txtPatente.setText(actual.getPatente());
+                txtPuertas.setText((actual instanceof Auto auto) ? String.valueOf(auto.getPuertas()) : "");
+                txtCilindrada.setText((actual instanceof Moto moto) ? String.valueOf(moto.getCilindrada()) : "");
+            }
+            actualizarCamposPorTipo();
+        });
 
-        tabla.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionado) -> {
-            if (seleccionado != null) {
-                cargarEnFormulario(seleccionado);
+        txtBuscar.textProperty().addListener((obs, anterior, actual) -> {
+            try {
+                var datos = (actual == null || actual.isBlank()) ? dao.listar() : dao.buscar(actual);
+                tabla.setItems(FXCollections.observableArrayList(datos));
+            } catch (Exception e) {
+                mostrarError("Error al buscar vehículos: " + e.getMessage());
             }
         });
 
-        txtBuscar.textProperty().addListener((obs, anterior, actual) -> filtrarVehiculos(actual));
-
+        tabla.setPlaceholder(new Label("No hay vehículos para mostrar."));
         limpiarFormulario();
         cargarTabla();
+
+        Platform.runLater(() -> tabla.requestFocus());
     }
 
     @FXML
-    private void onNuevo() {
-        limpiarFormulario();
-        cbTipo.requestFocus();
-        mostrarInfo("Formulario reiniciado. Seleccione un tipo de vehículo para comenzar.");
-    }
-
-    @FXML
-    private void onGuardar() {
+    private void onEntrada() {
         try {
             String tipo = cbTipo.getValue();
             if (tipo == null || tipo.isBlank()) {
@@ -89,187 +108,134 @@ public class MainController {
             }
 
             String patente = txtPatente.getText();
-            if (patente == null || patente.isBlank()) {
-                mostrarError("Debe ingresar una patente.");
+            Vehiculo nuevoVehiculo;
+
+            if (Auto.TIPO.equals(tipo)) {
+                int puertas = parsearEntero(txtPuertas.getText(), "La cantidad de puertas debe ser un número mayor a 0.");
+                nuevoVehiculo = new Auto("", patente, puertas);
+            } else if (Moto.TIPO.equals(tipo)) {
+                int cilindrada = parsearEntero(txtCilindrada.getText(), "La cilindrada debe ser un número mayor a 0.");
+                nuevoVehiculo = new Moto("", patente, cilindrada);
+            } else {
+                mostrarError("Tipo de vehículo no válido.");
                 return;
             }
 
-            if (vehiculoEnEdicion == null) {
-                Vehiculo nuevo = construirVehiculoDesdeFormulario(tipo, "", patente);
-                dao.registrar(nuevo);
-                cargarTabla();
-                limpiarFormulario();
-                mostrarExito("Vehículo registrado con código " + nuevo.getCodigo() + ".");
-            } else {
-                Vehiculo editado = construirVehiculoDesdeFormulario(tipo, vehiculoEnEdicion.getCodigo(), patente);
-                editado.setId(vehiculoEnEdicion.getId());
-                dao.editar(editado);
-                cargarTabla();
-                limpiarFormulario();
-                mostrarExito("Vehículo actualizado correctamente.");
-            }
+            nuevoVehiculo.setFechaIngreso(LocalDateTime.now());
+            dao.registrar(nuevoVehiculo);
+
+            cargarTabla();
+            limpiarFormulario();
+            mostrarExito("Ingreso registrado con código " + nuevoVehiculo.getCodigo() + ".");
         } catch (IllegalArgumentException e) {
             mostrarError(e.getMessage());
         } catch (Exception e) {
-            mostrarError("Error al guardar el vehículo: " + e.getMessage());
+            mostrarError("Error al registrar el ingreso: " + e.getMessage());
         }
     }
 
     @FXML
-    private void onCancelar() {
+    private void onSalida() {
+        Vehiculo objetivo = (vehiculoSeleccionado != null) ? vehiculoSeleccionado : tabla.getSelectionModel().getSelectedItem();
+        if (objetivo == null) {
+            mostrarError("Seleccione un vehículo en la tabla para registrar su salida.");
+            return;
+        }
+
+        if (objetivo.tieneSalidaRegistrada()) {
+            mostrarInfo("El vehículo " + objetivo.getCodigo() + " ya tiene una salida registrada.");
+            return;
+        }
+
+        try {
+            objetivo.calcularEstadia(LocalDateTime.now());
+            dao.editar(objetivo);
+
+            cargarTabla();
+            limpiarFormulario();
+            mostrarExito("Salida registrada para " + objetivo.getCodigo() + ". Estadía: " + objetivo.getValorEstadiaFormateado() + ".");
+        } catch (IllegalArgumentException e) {
+            mostrarError(e.getMessage());
+        } catch (Exception e) {
+            mostrarError("Error al registrar la salida: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onRestablecer() {
         limpiarFormulario();
-        mostrarInfo("Operación cancelada.");
+        txtBuscar.clear();
+        cargarTabla();
+        mostrarInfo("Formulario restablecido.");
     }
 
     @FXML
     private void onEliminar() {
-        Vehiculo seleccionado = tabla.getSelectionModel().getSelectedItem();
-        if (seleccionado == null) {
-            mostrarError("Seleccione un vehículo de la tabla para eliminar.");
+        Vehiculo objetivo = (vehiculoSeleccionado != null) ? vehiculoSeleccionado : tabla.getSelectionModel().getSelectedItem();
+        if (objetivo == null) {
+            mostrarError("Seleccione un vehículo en la tabla para eliminar.");
             return;
         }
 
-        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmacion.setTitle("Confirmar eliminación");
-        confirmacion.setHeaderText("¿Eliminar vehículo?");
-        confirmacion.setContentText("Se eliminará el vehículo " + seleccionado.getCodigo()
-                + " (" + seleccionado.getPatente() + ").");
-
-        Optional<ButtonType> respuesta = confirmacion.showAndWait();
-        if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
-            try {
-                dao.eliminar(seleccionado.getId());
-                cargarTabla();
-                limpiarFormulario();
-                mostrarExito("Vehículo eliminado correctamente.");
-            } catch (Exception e) {
-                mostrarError("Error al eliminar el vehículo: " + e.getMessage());
-            }
-        }
-    }
-
-    private Vehiculo construirVehiculoDesdeFormulario(String tipo, String codigo, String patente) {
-        if (Auto.TIPO.equals(tipo)) {
-            int puertas = parsearEnteroPositivo(txtPuertas.getText(), "cantidad de puertas");
-            return new Auto(codigo, patente, puertas);
-        } else if (Moto.TIPO.equals(tipo)) {
-            int cilindrada = parsearEnteroPositivo(txtCilindrada.getText(), "cilindrada");
-            return new Moto(codigo, patente, cilindrada);
-        } else {
-            throw new IllegalArgumentException("Tipo de vehículo no válido: " + tipo);
-        }
-    }
-
-    private int parsearEnteroPositivo(String valor, String nombreCampo) {
-        if (valor == null || valor.isBlank()) {
-            throw new IllegalArgumentException("Debe ingresar la " + nombreCampo + ".");
-        }
         try {
-            int numero = Integer.parseInt(valor.trim());
-            if (numero <= 0) {
-                throw new IllegalArgumentException("La " + nombreCampo + " debe ser mayor a 0.");
-            }
-            return numero;
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("La " + nombreCampo + " debe ser un número entero válido.");
-        }
-    }
-
-    private void cargarEnFormulario(Vehiculo vehiculo) {
-        vehiculoEnEdicion = vehiculo;
-        cbTipo.setValue(vehiculo.getTipo());
-        cbTipo.setDisable(true);
-        txtPatente.setText(vehiculo.getPatente());
-
-        if (vehiculo instanceof Auto auto) {
-            txtPuertas.setText(String.valueOf(auto.getPuertas()));
-            txtCilindrada.clear();
-        } else if (vehiculo instanceof Moto moto) {
-            txtCilindrada.setText(String.valueOf(moto.getCilindrada()));
-            txtPuertas.clear();
-        }
-
-        btnNuevo.setDisable(false);
-        btnCancelar.setDisable(false);
-        btnEliminar.setDisable(false);
-        actualizarCamposPorTipo();
-    }
-
-    private void filtrarVehiculos(String filtro) {
-        try {
-            List<Vehiculo> resultados = dao.buscar(filtro);
-            tabla.setItems(FXCollections.observableArrayList(resultados));
+            dao.eliminar(objetivo.getId());
+            cargarTabla();
+            limpiarFormulario();
+            mostrarExito("Vehículo " + objetivo.getCodigo() + " eliminado.");
         } catch (Exception e) {
-            mostrarError("Error al filtrar vehículos: " + e.getMessage());
+            mostrarError("Error al eliminar el vehículo: " + e.getMessage());
         }
     }
 
-    private String formatearResultado(double resultado) {
-        return String.format(LOCALE_CL, "$%,.0f", resultado);
+    private int parsearEntero(String texto, String mensajeError) {
+        try {
+            return Integer.parseInt(texto.trim());
+        } catch (Exception e) {
+            throw new IllegalArgumentException(mensajeError);
+        }
     }
 
     private void actualizarCamposPorTipo() {
-        String tipoSeleccionado = cbTipo.getValue();
-        boolean hayTipo = tipoSeleccionado != null && !tipoSeleccionado.isBlank();
-        boolean esAuto = Auto.TIPO.equals(tipoSeleccionado);
-        boolean esMoto = Moto.TIPO.equals(tipoSeleccionado);
+        boolean haySeleccion = vehiculoSeleccionado != null;
+        String tipo = cbTipo.getValue();
+        boolean esAuto = Auto.TIPO.equals(tipo);
+        boolean esMoto = Moto.TIPO.equals(tipo);
 
-        txtPatente.setDisable(!hayTipo);
-        tpAuto.setDisable(!esAuto);
-        tpMoto.setDisable(!esMoto);
-        btnCancelar.setDisable(!hayTipo);
+        cbTipo.setDisable(haySeleccion);
+        txtPatente.setDisable(haySeleccion || (!esAuto && !esMoto));
+        tpAuto.setDisable(!esAuto || haySeleccion);
+        tpMoto.setDisable(!esMoto || haySeleccion);
+        tpRegistrar.setDisable(haySeleccion || (!esAuto && !esMoto));
 
-        if (!hayTipo) {
-            txtPatente.clear();
-        }
-        if (!esAuto) {
+        if (!esAuto && !haySeleccion) {
             txtPuertas.clear();
         }
-        if (!esMoto) {
+        if (!esMoto && !haySeleccion) {
             txtCilindrada.clear();
         }
+
+        btnEntrada.setDisable(haySeleccion);
+        btnSalida.setDisable(!haySeleccion || vehiculoSeleccionado.tieneSalidaRegistrada());
+        btnEliminar.setDisable(!haySeleccion);
     }
 
     private void cargarTabla() {
-        tabla.getItems().clear();
         try {
             tabla.setItems(FXCollections.observableArrayList(dao.listar()));
         } catch (Exception e) {
             tabla.getItems().clear();
-            mostrarError("Error al leer la información: " + e.getMessage());
+            mostrarError("Error al cargar los vehículos: " + e.getMessage());
         }
     }
-    private void resetearComboTipo() {
-        cbTipo.getSelectionModel().clearSelection();
-        cbTipo.setValue(null);
 
-        cbTipo.setButtonCell(new ListCell<>() {
-            @Override
-            protected void updateItem(String item, boolean empty) {
-                super.updateItem(item, empty);
-                if (empty || item == null) {
-                    setText(cbTipo.getPromptText());
-                } else {
-                    setText(item);
-                }
-            }
-        });
-    }
     private void limpiarFormulario() {
-        vehiculoEnEdicion = null;
-        cbTipo.getSelectionModel().clearSelection();
-        cbTipo.setDisable(false);
+        vehiculoSeleccionado = null;
         cbTipo.setValue(null);
-        resetearComboTipo();
         txtPatente.clear();
         txtPuertas.clear();
-        txtBuscar.clear();
         txtCilindrada.clear();
-        btnNuevo.setDisable(false);
-        btnCancelar.setDisable(true);
-        btnEliminar.setDisable(true);
-        actualizarCamposPorTipo();
         tabla.getSelectionModel().clearSelection();
+        actualizarCamposPorTipo();
     }
 
     private void mostrarExito(String mensaje) {

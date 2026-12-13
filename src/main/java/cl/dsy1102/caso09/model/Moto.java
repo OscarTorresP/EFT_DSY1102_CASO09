@@ -1,14 +1,21 @@
 package cl.dsy1102.caso09.model;
 
+import java.time.LocalDateTime;
+
 public class Moto extends Vehiculo {
 
     public static final String TIPO = "Moto";
-    private static final double COBRO_INICIAL = 900.0;
+    public static final double TARIFA_HORA = 900.0;
 
     private int cilindrada;
 
     public Moto(String codigo, String patente, int cilindrada) {
         super(codigo, patente);
+        setCilindrada(cilindrada);
+    }
+
+    public Moto(long id, String codigo, String patente, int cilindrada, LocalDateTime fechaIngreso, LocalDateTime fechaSalida, double valorEstadia) {
+        super(id, codigo, patente, fechaIngreso, fechaSalida, valorEstadia);
         setCilindrada(cilindrada);
     }
 
@@ -29,8 +36,8 @@ public class Moto extends Vehiculo {
     }
 
     @Override
-    public double calcularResultado() {
-        return COBRO_INICIAL;
+    public double getTarifaHora() {
+        return TARIFA_HORA;
     }
 
     @Override
@@ -40,6 +47,9 @@ public class Moto extends Vehiculo {
                 ", codigo='" + getCodigo() + '\'' +
                 ", patente='" + getPatente() + '\'' +
                 ", cilindrada=" + cilindrada +
+                ", fechaIngreso=" + getFechaIngreso() +
+                ", fechaSalida=" + getFechaSalida() +
+                ", valorEstadia=" + getValorEstadia() +
                 '}';
     }
 }

@@ -1,14 +1,21 @@
 package cl.dsy1102.caso09.model;
 
+import java.time.LocalDateTime;
+
 public class Auto extends Vehiculo {
 
     public static final String TIPO = "Auto";
-    private static final double COBRO_INICIAL = 1500.0;
+    public static final double TARIFA_HORA = 1500.0;
 
     private int puertas;
 
     public Auto(String codigo, String patente, int puertas) {
         super(codigo, patente);
+        setPuertas(puertas);
+    }
+
+    public Auto(long id, String codigo, String patente, int puertas, LocalDateTime fechaIngreso, LocalDateTime fechaSalida, double valorEstadia) {
+        super(id, codigo, patente, fechaIngreso, fechaSalida, valorEstadia);
         setPuertas(puertas);
     }
 
@@ -29,8 +36,8 @@ public class Auto extends Vehiculo {
     }
 
     @Override
-    public double calcularResultado() {
-        return COBRO_INICIAL;
+    public double getTarifaHora() {
+        return TARIFA_HORA;
     }
 
     @Override
@@ -40,6 +47,9 @@ public class Auto extends Vehiculo {
                 ", codigo='" + getCodigo() + '\'' +
                 ", patente='" + getPatente() + '\'' +
                 ", puertas=" + puertas +
+                ", fechaIngreso=" + getFechaIngreso() +
+                ", fechaSalida=" + getFechaSalida() +
+                ", valorEstadia=" + getValorEstadia() +
                 '}';
     }
 }
