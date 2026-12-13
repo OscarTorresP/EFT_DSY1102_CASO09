@@ -197,15 +197,17 @@ public class MainController {
 
     private void actualizarCamposPorTipo() {
         boolean haySeleccion = vehiculoSeleccionado != null;
+        boolean puedeEditarSeleccion = haySeleccion && !vehiculoSeleccionado.tieneSalidaRegistrada();
         String tipo = cbTipo.getValue();
         boolean esAuto = Auto.TIPO.equals(tipo);
         boolean esMoto = Moto.TIPO.equals(tipo);
+        boolean hayTipoSeleccionado = esAuto || esMoto;
 
         cbTipo.setDisable(haySeleccion);
-        txtPatente.setDisable(haySeleccion || (!esAuto && !esMoto));
-        tpAuto.setDisable(!esAuto || haySeleccion);
-        tpMoto.setDisable(!esMoto || haySeleccion);
-        tpRegistrar.setDisable(haySeleccion || (!esAuto && !esMoto));
+        txtPatente.setDisable(haySeleccion ? !puedeEditarSeleccion : !hayTipoSeleccionado);
+        tpAuto.setDisable(haySeleccion ? (!puedeEditarSeleccion || !esAuto) : !esAuto);
+        tpMoto.setDisable(haySeleccion ? (!puedeEditarSeleccion || !esMoto) : !esMoto);
+        tpRegistrar.setDisable(!haySeleccion && !hayTipoSeleccionado);
 
         if (!esAuto && !haySeleccion) {
             txtPuertas.clear();
