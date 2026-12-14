@@ -42,13 +42,26 @@ public abstract class Vehiculo implements IntVehiculos {
     public double calcularEstadia(LocalDateTime salida) {
         if (salida == null || fechaIngreso == null || salida.isBefore(fechaIngreso)) {
             setValorEstadia(0.0);
-            return this.valorEstadia;
+            return 0.0;
         }
         this.fechaSalida = salida;
         long minutos = Duration.between(fechaIngreso, fechaSalida).toMinutes();
-        double horas = minutos / 60.0;
+        return (minutos <= 0) ? 0.0 : Math.ceil(minutos / 60.0);
+    }
+
+    @Override
+    public double calcularTarifa(double horas) {
         setValorEstadia(horas * getTarifaHora());
         return this.valorEstadia;
+    }
+
+    public String getHorasFormateadas() {
+        if (!tieneSalidaRegistrada() || fechaIngreso == null || fechaSalida.isBefore(fechaIngreso)) {
+            return "-";
+        }
+        long minutos = Duration.between(fechaIngreso, fechaSalida).toMinutes();
+        double horas = (minutos <= 0) ? 0.0 : Math.ceil(minutos / 60.0);
+        return String.format(LOCALE_CL, "%.0f Hrs", horas);
     }
 
     public boolean tieneSalidaRegistrada() {

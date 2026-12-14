@@ -5,9 +5,9 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="430.0" prefWidth="890.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.dsy1102.caso09.controller.MainController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="890.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.dsy1102.caso09.controller.MainController">
     <children>
-        <SplitPane dividerPositions="0.1" orientation="VERTICAL" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <SplitPane dividerPositions="0.1" orientation="VERTICAL" prefHeight="500.0" prefWidth="890.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <items>
                 <AnchorPane minHeight="40.0" prefHeight="44.0">
                     <children>
@@ -43,26 +43,27 @@
                         </GridPane>
                     </children>
                 </AnchorPane>
-                <AnchorPane minHeight="0.0" minWidth="0.0">
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="450.0" prefWidth="890.0">
                     <children>
-                        <SplitPane dividerPositions="0.7430117222723174" AnchorPane.bottomAnchor="52.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <SplitPane dividerPositions="0.7430117222723174" prefHeight="385.0" prefWidth="889.0" AnchorPane.bottomAnchor="61.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <items>
-                                <AnchorPane minHeight="0.0" minWidth="0.0">
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="343.0" prefWidth="656.0">
                                     <children>
-                                        <TableView fx:id="tabla" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                        <TableView fx:id="tabla" prefHeight="330.0" prefWidth="656.0" AnchorPane.bottomAnchor="-1.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                             <columns>
-                                                <TableColumn fx:id="colCodigo" editable="false" resizable="false" text="Codigo" />
-                                                <TableColumn fx:id="colPatente" editable="false" resizable="false" text="Patente" />
-                                                <TableColumn fx:id="colTipo" editable="false" prefWidth="95.0" resizable="false" text="Tipo" />
-                                                <TableColumn fx:id="colFecha" editable="false" prefWidth="100.0" resizable="false" text="Fecha" />
-                                                <TableColumn fx:id="colHraIngreso" editable="false" prefWidth="100.0" resizable="false" text="Hra. Ingreso" />
-                                                <TableColumn fx:id="colHraSalida" editable="false" prefWidth="100.0" resizable="false" text="Hra. Salida" />
-                                                <TableColumn fx:id="colResultado" editable="false" prefWidth="100.0" resizable="false" text="Valor estadia" />
+                                                <TableColumn fx:id="colCodigo" editable="false" prefWidth="60.0" resizable="false" style="-fx-alignment: center;" text="Codigo" />
+                                                <TableColumn fx:id="colPatente" editable="false" prefWidth="70.0" resizable="false" style="-fx-alignment: center;" text="Patente" />
+                                                <TableColumn fx:id="colTipo" editable="false" prefWidth="50.0" resizable="false" style="-fx-alignment: center;" text="Tipo" />
+                                                <TableColumn fx:id="colFecha" editable="false" resizable="false" style="-fx-alignment: center;" text="Fecha" />
+                                                <TableColumn fx:id="colHraIngreso" editable="false" prefWidth="100.0" resizable="false" style="-fx-alignment: center;" text="Hra. Ingreso" />
+                                                <TableColumn fx:id="colHraSalida" editable="false" prefWidth="100.0" resizable="false" style="-fx-alignment: center;" text="Hra. Salida" />
+                                                <TableColumn fx:id="colHoras" editable="false" prefWidth="90.0" resizable="false" style="-fx-alignment: center;" text="Total horas" />
+                                                <TableColumn fx:id="colResultado" editable="false" prefWidth="110.0" resizable="false" style="-fx-alignment: center;" text="Valor estadia" />
                                             </columns>
                                         </TableView>
                                     </children>
                                 </AnchorPane>
-                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="329.0" prefWidth="338.0">
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="362.0" prefWidth="226.0">
                                     <children>
                                         <VBox prefHeight="329.0" prefWidth="226.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                             <children>
@@ -117,19 +118,19 @@
                                                         <Font name="System Bold" size="12.0" />
                                                     </font>
                                                 </TitledPane>
-                                                <TitledPane fx:id="tpRegistrar" collapsible="false" layoutX="18.0" layoutY="202.0" text="Registrar" textAlignment="CENTER" VBox.vgrow="ALWAYS">
+                                                <TitledPane fx:id="tpRegistrar" collapsible="false" layoutX="18.0" layoutY="202.0" prefHeight="92.0" prefWidth="207.0" text="Registrar" textAlignment="CENTER" VBox.vgrow="ALWAYS">
                                                     <font>
                                                         <Font name="System Bold" size="12.0" />
                                                     </font>
                                                     <content>
-                                                        <ButtonBar buttonMinWidth="90.0" buttonOrder="U+" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="40.0" prefWidth="90.0">
+                                                        <ButtonBar buttonMinWidth="90.0" buttonOrder="U+" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="85.0" prefWidth="192.0">
                                                             <buttons>
-                                                                <Button fx:id="btnEntrada" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onEntrada" prefWidth="90.0" style="-fx-background-color: #16A34A; -fx-background-radius: 15; -fx-border-color: #047d30; -fx-border-radius: 15;" text="Entrada" textAlignment="CENTER" textFill="WHITE" ButtonBar.buttonData="OTHER">
+                                                                <Button fx:id="btnEntrada" alignment="TOP_CENTER" contentDisplay="TOP" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onEntrada" prefHeight="40.0" prefWidth="60.0" style="-fx-background-color: #16A34A; -fx-background-radius: 15; -fx-border-color: #047d30; -fx-border-radius: 15;" text="R. Entrada&#10;Actualizar" textAlignment="CENTER" textFill="WHITE" textOverrun="WORD_ELLIPSIS" ButtonBar.buttonData="OTHER">
                                                                     <font>
                                                                         <Font name="System Bold" size="12.0" />
                                                                     </font>
                                                                 </Button>
-                                                                <Button fx:id="btnSalida" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onSalida" prefWidth="90.0" style="-fx-background-color: #2563EB; -fx-background-radius: 15; -fx-border-color: #0b3fb3; -fx-border-radius: 15;" text="Salida" textAlignment="CENTER" textFill="WHITE" ButtonBar.buttonData="OTHER">
+                                                                <Button fx:id="btnSalida" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onSalida" prefHeight="40.0" prefWidth="60.0" style="-fx-background-color: #2563EB; -fx-background-radius: 15; -fx-border-color: #0b3fb3; -fx-border-radius: 15;" text="Registrar&#10;Salida" textAlignment="CENTER" textFill="WHITE" ButtonBar.buttonData="OTHER">
                                                                     <font>
                                                                         <Font name="System Bold" size="12.0" />
                                                                     </font>
@@ -151,14 +152,14 @@
                             </items>
                         </SplitPane>
                         <Label fx:id="lblNotificaciones" layoutX="14.0" layoutY="348.0" AnchorPane.bottomAnchor="16.799999999999955" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="356.0" />
-                        <ButtonBar buttonMinWidth="90.0" layoutX="659.0" layoutY="341.0" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="40.0" prefWidth="90.0" AnchorPane.bottomAnchor="14.199999999999989" AnchorPane.rightAnchor="6.599999999999909" AnchorPane.topAnchor="328.2">
+                        <ButtonBar buttonMinWidth="90.0" layoutX="659.0" layoutY="385.0" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="47.0" prefWidth="223.0" AnchorPane.leftAnchor="659.0" AnchorPane.rightAnchor="7.0">
                             <buttons>
-                                <Button fx:id="btnRestablecer" mnemonicParsing="false" onAction="#onRestablecer" prefWidth="90.0" style="-fx-background-color: #D1D5DB; -fx-background-radius: 15; -fx-border-color: #9CA3AF; -fx-border-radius: 15;" text="Restablecer" textAlignment="CENTER" textFill="#374151">
+                                <Button fx:id="btnRestablecer" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onRestablecer" prefHeight="40.0" prefWidth="90.0" style="-fx-background-color: #D1D5DB; -fx-background-radius: 15; -fx-border-color: #9CA3AF; -fx-border-radius: 15;" text="Restablecer&#10;Nuevo Reg" textAlignment="CENTER" textFill="#374151">
                                     <font>
                                         <Font name="System Bold" size="12.0" />
                                     </font>
                                 </Button>
-                                <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onEliminar" style="-fx-background-color: #DC2626; -fx-background-radius: 15; -fx-border-color: #b00b0b; -fx-border-radius: 15;" text="Eliminar" textFill="WHITE">
+                                <Button fx:id="btnEliminar" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onEliminar" prefHeight="40.0" prefWidth="90.0" style="-fx-background-color: #DC2626; -fx-background-radius: 15; -fx-border-color: #b00b0b; -fx-border-radius: 15;" text="Eliminar&#10;Registro" textFill="WHITE">
                                     <font>
                                         <Font name="System Bold" size="12.0" />
                                     </font>

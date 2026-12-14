@@ -4,4 +4,5 @@ import java.time.LocalDateTime;
 
 public interface IntVehiculos {
     double calcularEstadia(LocalDateTime salida);
+    double calcularTarifa(double horas);
 }
